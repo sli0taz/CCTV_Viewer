@@ -500,19 +500,26 @@ public class MainActivity extends AppCompatActivity {
                 view.evaluateJavascript(
                         """
                                      function AutoHD(){
-                                         // 遍历页面元素，寻找包含“超清”文字的按钮选项
-                                         var elements = document.querySelectorAll('li, span, div, a');
-                                         var found = false;
-                                         for(var i=0; i<elements.length; i++){
-                                             if(elements[i].innerText && elements[i].innerText.trim() === '超清'){
-                                                 elements[i].click();
-                                                 found = true;
-                                                 console.log('已自动切换至超清画质');
-                                                 break;
+                                         // 1. 获取当前正在显示的画质按钮
+                                         var currentResBtn = document.querySelector('#player_resolution_show_player');
+                                         
+                                         if (currentResBtn) {
+                                             // 如果当前已经是超清，就不做额外操作，直接结束
+                                             if (currentResBtn.innerText.indexOf('超清') !== -1) {
+                                                 console.log('当前已经是超清画质');
+                                                 return;
                                              }
                                          }
-                                         // 播放器加载较慢，如果没找到则延时500毫秒继续重试
-                                         if(!found){
+                                         
+                                         // 2. 查找 720p (超清) 的具体选项 ID
+                                         var hdBtn = document.querySelector('#resolution_item_720_player');
+                                         
+                                         if (hdBtn) {
+                                             // 绝大多数前端播放器即使菜单隐藏，直接通过 JS 触发 click 也能生效
+                                             hdBtn.click();
+                                             console.log('已自动点击超清选项');
+                                         } else {
+                                             // 如果播放器还没完全加载出这个元素，每隔 500 毫秒重试一次
                                              setTimeout(()=>{ AutoHD(); }, 500);
                                          }
                                      }
@@ -657,19 +664,26 @@ public class MainActivity extends AppCompatActivity {
                 view.evaluateJavascript(
                         """
                                      function AutoHD(){
-                                         // 遍历页面元素，寻找包含“超清”文字的按钮选项
-                                         var elements = document.querySelectorAll('li, span, div, a');
-                                         var found = false;
-                                         for(var i=0; i<elements.length; i++){
-                                             if(elements[i].innerText && elements[i].innerText.trim() === '超清'){
-                                                 elements[i].click();
-                                                 found = true;
-                                                 console.log('已自动切换至超清画质');
-                                                 break;
+                                         // 1. 获取当前正在显示的画质按钮
+                                         var currentResBtn = document.querySelector('#player_resolution_show_player');
+                                         
+                                         if (currentResBtn) {
+                                             // 如果当前已经是超清，就不做额外操作，直接结束
+                                             if (currentResBtn.innerText.indexOf('超清') !== -1) {
+                                                 console.log('当前已经是超清画质');
+                                                 return;
                                              }
                                          }
-                                         // 播放器加载较慢，如果没找到则延时500毫秒继续重试
-                                         if(!found){
+                                         
+                                         // 2. 查找 720p (超清) 的具体选项 ID
+                                         var hdBtn = document.querySelector('#resolution_item_720_player');
+                                         
+                                         if (hdBtn) {
+                                             // 绝大多数前端播放器即使菜单隐藏，直接通过 JS 触发 click 也能生效
+                                             hdBtn.click();
+                                             console.log('已自动点击超清选项');
+                                         } else {
+                                             // 如果播放器还没完全加载出这个元素，每隔 500 毫秒重试一次
                                              setTimeout(()=>{ AutoHD(); }, 500);
                                          }
                                      }
