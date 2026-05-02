@@ -496,6 +496,31 @@ public class MainActivity extends AppCompatActivity {
                                 """,
                         value -> {
                         });
+                
+                view.evaluateJavascript(
+                        """
+                                     function AutoHD(){
+                                         // 遍历页面元素，寻找包含“超清”文字的按钮选项
+                                         var elements = document.querySelectorAll('li, span, div, a');
+                                         var found = false;
+                                         for(var i=0; i<elements.length; i++){
+                                             if(elements[i].innerText && elements[i].innerText.trim() === '超清'){
+                                                 elements[i].click();
+                                                 found = true;
+                                                 console.log('已自动切换至超清画质');
+                                                 break;
+                                             }
+                                         }
+                                         // 播放器加载较慢，如果没找到则延时500毫秒继续重试
+                                         if(!found){
+                                             setTimeout(()=>{ AutoHD(); }, 500);
+                                         }
+                                     }
+                                     AutoHD();
+                                """,
+                        value -> {
+                        });
+                
                 new Handler().postDelayed(() -> {
                     // // 模拟触摸
                     // if (!canLoadX5) {
@@ -628,6 +653,31 @@ public class MainActivity extends AppCompatActivity {
                                 """,
                         value -> {
                         });
+
+                view.evaluateJavascript(
+                        """
+                                     function AutoHD(){
+                                         // 遍历页面元素，寻找包含“超清”文字的按钮选项
+                                         var elements = document.querySelectorAll('li, span, div, a');
+                                         var found = false;
+                                         for(var i=0; i<elements.length; i++){
+                                             if(elements[i].innerText && elements[i].innerText.trim() === '超清'){
+                                                 elements[i].click();
+                                                 found = true;
+                                                 console.log('已自动切换至超清画质');
+                                                 break;
+                                             }
+                                         }
+                                         // 播放器加载较慢，如果没找到则延时500毫秒继续重试
+                                         if(!found){
+                                             setTimeout(()=>{ AutoHD(); }, 500);
+                                         }
+                                     }
+                                     AutoHD();
+                                """,
+                        value -> {
+                        });
+                
                 new Handler().postDelayed(() -> {
                     // // 模拟触摸
                     // if (!canLoadX5) {
