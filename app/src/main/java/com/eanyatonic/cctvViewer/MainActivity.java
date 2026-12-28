@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
     private final String[] liveUrls = { "https://www.yangshipin.cn/tv/home?pid=600001859",
             "https://www.yangshipin.cn/tv/home?pid=600001800", "https://www.yangshipin.cn/tv/home?pid=600001801",
             "https://www.yangshipin.cn/tv/home?pid=600001814", "https://www.yangshipin.cn/tv/home?pid=600001818",
-            "https://www.yangshipin.cn/tv/home?pid=600001817", "https://www.yangshipin.cn/tv/home?pid=600108442",
+            "https://www.yangshipin.cn/tv/home?pid=600001817", "https://www.yangshipin.cn/tv/home?pid=600001802",
             "https://www.yangshipin.cn/tv/home?pid=600004092", "https://www.yangshipin.cn/tv/home?pid=600001803",
             "https://www.yangshipin.cn/tv/home?pid=600004078", "https://www.yangshipin.cn/tv/home?pid=600001805",
             "https://www.yangshipin.cn/tv/home?pid=600001806", "https://www.yangshipin.cn/tv/home?pid=600001807",
